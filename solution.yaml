@@ -1,0 +1,12 @@
+apiVersion: solution.sap/v1
+kind: Solution
+
+metadata:
+  name: barton-billing-review-77599
+  version: 1.0.0
+  description: Read-only conversational AI agent for Barton Industrial Supply billing specialists to review customer accounts by retrieving and analyzing billing information and contractual payment terms.
+
+assets:
+  - ref: ./assets/customer-billing-review-agent/asset.yaml
+  - ref: ./assets/sap-s4-ce-billingdocument-0001-mcp-server/asset.yaml
+  - ref: ./assets/sap-s4-api-cabuspartpayment-0002-mcp-server/asset.yaml

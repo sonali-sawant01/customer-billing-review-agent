@@ -1,0 +1,464 @@
+{
+  "servers": {
+    "sap-s4-ce-billingdocument-0001": {
+      "mcp_server_name": "sap.mcp/sap_self",
+      "description": "MCP server exposing SAP S/4HANA Billing Document OData API as read-only tools.",
+      "tools": {
+        "get_metadata_sap_self": {
+          "description": "Get metadata of the OData service with optional filtering to retrieve service structure.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "Optional metadata filter"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "EntitySets": ["BillingDocument", "BillingDocumentItem", "BillingDocumentPartner", "BillingDocumentText", "BillingDocumentItemText", "BillingDocumentItemPartner"]
+          }
+        },
+        "batch_for_sap_self": {
+          "description": "Execute multiple OData operations in a single batch request.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "requests": {"type": "string", "description": "Batch request body"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "responses": []
+          }
+        },
+        "list_billingdocument_for_sap_self": {
+          "description": "Retrieve a list of billing documents from SAP S/4HANA.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData filter expression (e.g. SoldToParty eq '1000234')"},
+              "select": {"type": "string", "description": "Comma-separated fields to return"},
+              "orderby": {"type": "string", "description": "Sort order (e.g. BillingDocumentDate desc)"},
+              "top": {"type": "string", "description": "Maximum number of records to return"},
+              "skip": {"type": "string", "description": "Number of records to skip"},
+              "expand": {"type": "string", "description": "Related entities to expand"},
+              "count": {"type": "string", "description": "Include count in response"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "BillingDocument": "9000000001",
+                "BillingDocumentType": "F2",
+                "SoldToParty": "1000234",
+                "BillingDocumentDate": "/Date(1727740800000)/",
+                "TotalNetAmount": "12500.00",
+                "TransactionCurrency": "USD",
+                "BillingDocumentIsCancelled": false,
+                "PaymentTerms": "NT30",
+                "DueCalculationBaseDate": "/Date(1727740800000)/",
+                "CashDiscount1Days": "0",
+                "CashDiscount2Days": "0",
+                "NetPaymentDays": "30"
+              },
+              {
+                "BillingDocument": "9000000002",
+                "BillingDocumentType": "F2",
+                "SoldToParty": "1000234",
+                "BillingDocumentDate": "/Date(1725062400000)/",
+                "TotalNetAmount": "8750.00",
+                "TransactionCurrency": "USD",
+                "BillingDocumentIsCancelled": false,
+                "PaymentTerms": "NT30",
+                "DueCalculationBaseDate": "/Date(1725062400000)/",
+                "CashDiscount1Days": "0",
+                "CashDiscount2Days": "0",
+                "NetPaymentDays": "30"
+              }
+            ]
+          }
+        },
+        "get_billingdocument_for_sap_self": {
+          "description": "Retrieve a single billing document by its key.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "BillingDocument": {"type": "string", "description": "Billing document number"},
+              "select": {"type": "string", "description": "Comma-separated fields to return"},
+              "expand": {"type": "string", "description": "Related entities to expand"}
+            },
+            "required": ["BillingDocument"]
+          },
+          "mock_response": {
+            "BillingDocument": "9000000001",
+            "BillingDocumentType": "F2",
+            "SoldToParty": "1000234",
+            "BillingDocumentDate": "/Date(1727740800000)/",
+            "TotalNetAmount": "12500.00",
+            "TransactionCurrency": "USD",
+            "BillingDocumentIsCancelled": false,
+            "PaymentTerms": "NT30",
+            "DueCalculationBaseDate": "/Date(1727740800000)/",
+            "NetPaymentDays": "30"
+          }
+        },
+        "count_billingdocument_for_sap_self": {
+          "description": "Get the total count of billing documents.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData filter expression"}
+            },
+            "required": []
+          },
+          "mock_response": 2
+        },
+        "list_billingdocumentitem_for_sap_self": {
+          "description": "Retrieve a list of billing document items.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData filter expression"},
+              "select": {"type": "string", "description": "Fields to return"},
+              "top": {"type": "string", "description": "Maximum number of records"},
+              "skip": {"type": "string", "description": "Number of records to skip"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "BillingDocument": "9000000001",
+                "BillingDocumentItem": "10",
+                "Material": "MAT-10001",
+                "BillingQuantity": "50.000",
+                "BillingQuantityUnit": "EA",
+                "NetAmount": "5000.00",
+                "TransactionCurrency": "USD"
+              },
+              {
+                "BillingDocument": "9000000001",
+                "BillingDocumentItem": "20",
+                "Material": "MAT-10002",
+                "BillingQuantity": "25.000",
+                "BillingQuantityUnit": "EA",
+                "NetAmount": "7500.00",
+                "TransactionCurrency": "USD"
+              }
+            ]
+          }
+        },
+        "get_billingdocumentitem_for_sap_self": {
+          "description": "Retrieve a single billing document item by key.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "BillingDocument": {"type": "string", "description": "Billing document number"},
+              "BillingDocumentItem": {"type": "string", "description": "Item number"}
+            },
+            "required": ["BillingDocument", "BillingDocumentItem"]
+          },
+          "mock_response": {
+            "BillingDocument": "9000000001",
+            "BillingDocumentItem": "10",
+            "Material": "MAT-10001",
+            "BillingQuantity": "50.000",
+            "BillingQuantityUnit": "EA",
+            "NetAmount": "5000.00",
+            "TransactionCurrency": "USD"
+          }
+        },
+        "count_billingdocumentitem_for_sap_self": {
+          "description": "Count billing document items.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData filter expression"}
+            },
+            "required": []
+          },
+          "mock_response": 2
+        },
+        "list_billingdocumentpartner_for_sap_self": {
+          "description": "Retrieve a list of billing document partners.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData filter expression"},
+              "select": {"type": "string", "description": "Fields to return"},
+              "top": {"type": "string", "description": "Max records"},
+              "skip": {"type": "string", "description": "Skip records"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "BillingDocument": "9000000001",
+                "PartnerFunction": "RE",
+                "Customer": "1000234",
+                "CustomerName": "Acme Industrial Corp"
+              }
+            ]
+          }
+        },
+        "get_billingdocumentpartner_for_sap_self": {
+          "description": "Retrieve a single billing document partner by key.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "BillingDocument": {"type": "string", "description": "Billing document number"},
+              "PartnerFunction": {"type": "string", "description": "Partner function code"}
+            },
+            "required": ["BillingDocument", "PartnerFunction"]
+          },
+          "mock_response": {
+            "BillingDocument": "9000000001",
+            "PartnerFunction": "RE",
+            "Customer": "1000234",
+            "CustomerName": "Acme Industrial Corp"
+          }
+        },
+        "count_billingdocumentpartner_for_sap_self": {
+          "description": "Count billing document partners.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData filter expression"}
+            },
+            "required": []
+          },
+          "mock_response": 1
+        }
+      }
+    },
+    "sap-s4-api-cabuspartpayment-0002": {
+      "mcp_server_name": "sap.mcp/sap_self",
+      "description": "MCP server exposing SAP S/4HANA Contract Accounting Business Partner Payment API as read-only tools.",
+      "tools": {
+        "get_metadata_sap_self": {
+          "description": "Get metadata of the OData service.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "Optional metadata filter"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "EntitySets": ["CABPPaytEnhcdForDspCrcy", "CABPPaytItemEnhcdForDspCrcy", "ContrAcctgBusPartnerPayment"]
+          }
+        },
+        "batch_for_sap_self": {
+          "description": "Execute multiple OData operations in a single batch request.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "requests": {"type": "string", "description": "Batch request body"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "responses": []
+          }
+        },
+        "list_contracctgbuspartnerpayment_for_sap_self": {
+          "description": "Retrieve a list of contract accounting business partner payments including outstanding balances and payment history.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData filter expression (e.g. BusinessPartner eq '1000234')"},
+              "select": {"type": "string", "description": "Comma-separated fields to return"},
+              "orderby": {"type": "string", "description": "Sort order"},
+              "top": {"type": "string", "description": "Maximum number of records"},
+              "skip": {"type": "string", "description": "Number of records to skip"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "BusinessPartner": "1000234",
+                "ContractAccount": "CA-100234",
+                "PaymentDocument": "2000000001",
+                "ClearingDocument": "",
+                "PostingDate": "/Date(1727740800000)/",
+                "DueDate": "/Date(1730332800000)/",
+                "AmountInTransactionCurrency": "12500.00",
+                "TransactionCurrency": "USD",
+                "OpenItemAmount": "12500.00",
+                "ClearedAmount": "0.00",
+                "PaymentStatus": "Open",
+                "IsOverdue": true,
+                "DaysOverdue": "15"
+              },
+              {
+                "BusinessPartner": "1000234",
+                "ContractAccount": "CA-100234",
+                "PaymentDocument": "2000000002",
+                "ClearingDocument": "3000000001",
+                "PostingDate": "/Date(1725062400000)/",
+                "DueDate": "/Date(1727654400000)/",
+                "AmountInTransactionCurrency": "8750.00",
+                "TransactionCurrency": "USD",
+                "OpenItemAmount": "0.00",
+                "ClearedAmount": "8750.00",
+                "PaymentStatus": "Cleared",
+                "IsOverdue": false,
+                "DaysOverdue": "0"
+              }
+            ]
+          }
+        },
+        "get_contracctgbuspartnerpayment_for_sap_self": {
+          "description": "Retrieve a single contract accounting business partner payment by key.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "BusinessPartner": {"type": "string", "description": "Business partner ID"},
+              "ContractAccount": {"type": "string", "description": "Contract account number"},
+              "PaymentDocument": {"type": "string", "description": "Payment document number"}
+            },
+            "required": ["BusinessPartner", "ContractAccount", "PaymentDocument"]
+          },
+          "mock_response": {
+            "BusinessPartner": "1000234",
+            "ContractAccount": "CA-100234",
+            "PaymentDocument": "2000000001",
+            "PostingDate": "/Date(1727740800000)/",
+            "DueDate": "/Date(1730332800000)/",
+            "AmountInTransactionCurrency": "12500.00",
+            "TransactionCurrency": "USD",
+            "OpenItemAmount": "12500.00",
+            "PaymentStatus": "Open",
+            "IsOverdue": true,
+            "DaysOverdue": "15"
+          }
+        },
+        "count_contracctgbuspartnerpayment_for_sap_self": {
+          "description": "Count contract accounting business partner payment records.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData filter expression"}
+            },
+            "required": []
+          },
+          "mock_response": 2
+        },
+        "list_cabppaytenhcdfordspcrcy_for_sap_self": {
+          "description": "Retrieve a list of enhanced payment entries for display currency.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData filter expression"},
+              "select": {"type": "string", "description": "Fields to return"},
+              "top": {"type": "string", "description": "Max records"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "BusinessPartner": "1000234",
+                "AmountInDisplayCurrency": "12500.00",
+                "DisplayCurrency": "USD",
+                "PaymentStatus": "Open"
+              }
+            ]
+          }
+        },
+        "get_cabppaytenhcdfordspcrcy_for_sap_self": {
+          "description": "Retrieve a single enhanced payment entry for display currency.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "BusinessPartner": {"type": "string", "description": "Business partner ID"}
+            },
+            "required": ["BusinessPartner"]
+          },
+          "mock_response": {
+            "BusinessPartner": "1000234",
+            "AmountInDisplayCurrency": "12500.00",
+            "DisplayCurrency": "USD",
+            "PaymentStatus": "Open"
+          }
+        },
+        "count_cabppaytenhcdfordspcrcy_for_sap_self": {
+          "description": "Count enhanced payment entries for display currency.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData filter expression"}
+            },
+            "required": []
+          },
+          "mock_response": 1
+        },
+        "list_cabppaytitemenhcdfordspcrcy_for_sap_self": {
+          "description": "Retrieve a list of enhanced payment items for display currency.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData filter expression"},
+              "select": {"type": "string", "description": "Fields to return"},
+              "top": {"type": "string", "description": "Max records"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "BusinessPartner": "1000234",
+                "PaymentItemKey": "ITEM-001",
+                "AmountInDisplayCurrency": "12500.00",
+                "DisplayCurrency": "USD"
+              }
+            ]
+          }
+        },
+        "get_cabppaytitemenhcdfordspcrcy_for_sap_self": {
+          "description": "Retrieve a single enhanced payment item for display currency.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "BusinessPartner": {"type": "string", "description": "Business partner ID"},
+              "PaymentItemKey": {"type": "string", "description": "Payment item key"}
+            },
+            "required": ["BusinessPartner", "PaymentItemKey"]
+          },
+          "mock_response": {
+            "BusinessPartner": "1000234",
+            "PaymentItemKey": "ITEM-001",
+            "AmountInDisplayCurrency": "12500.00",
+            "DisplayCurrency": "USD"
+          }
+        },
+        "count_cabppaytitemenhcdfordspcrcy_for_sap_self": {
+          "description": "Count enhanced payment items for display currency.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData filter expression"}
+            },
+            "required": []
+          },
+          "mock_response": 1
+        }
+      }
+    }
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "created_for_agent": "customer-billing-review-agent",
+    "mock_mode": true,
+    "deterministic": true,
+    "total_servers": 2,
+    "total_tools": 21,
+    "generated_from": [
+      "assets/sap-s4-ce-billingdocument-0001-mcp-server/mcp-translation/translation.json",
+      "assets/sap-s4-api-cabuspartpayment-0002-mcp-server/mcp-translation/translation.json"
+    ],
+    "generation_date": "2026-12-05"
+  }
+}
